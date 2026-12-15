@@ -217,11 +217,69 @@ func main() {
 				fmt.Println("Data mahasiswa dengan NIM tersebut tidak ditemukan.")
 			}
 
-			//masukin kode kalian disini ya temen temen
-
 		} else if pilihan == 4 {
-			fmt.Println("\nMenu 4: Statistik Kelas")
-			fmt.Println("Fitur ini menunggu integrasi kode anggota kelompok.")
+
+			fmt.Println("\n--- STATISTIK KELAS ---")
+
+			// Memeriksa apakah data mahasiswa tersedia
+			if jumlahData == 0 {
+				fmt.Println("Belum ada data mahasiswa.")
+
+			} else {
+
+				// Inisialisasi variabel statistik
+				var totalNilai float64
+
+				nilaiTertinggi := daftarAkhir[0]
+				nilaiTerendah := daftarAkhir[0]
+
+				jumlahLulus := 0
+				jumlahTidakLulus := 0
+				jumlahBerisiko := 0
+
+				// Melakukan perulangan untuk seluruh data mahasiswa
+				for i := 0; i < jumlahData; i++ {
+
+					// Menghitung total nilai akhir
+					totalNilai += daftarAkhir[i]
+
+					// Mencari nilai tertinggi
+					if daftarAkhir[i] > nilaiTertinggi {
+						nilaiTertinggi = daftarAkhir[i]
+					}
+
+					// Mencari nilai terendah
+					if daftarAkhir[i] < nilaiTerendah {
+						nilaiTerendah = daftarAkhir[i]
+					}
+
+					// Menghitung jumlah mahasiswa berdasarkan status
+					if daftarStatus[i] == "LULUS" {
+						jumlahLulus++
+
+					} else if daftarStatus[i] == "BERISIKO (Nilai Kurang)" {
+						jumlahBerisiko++
+
+					} else {
+						jumlahTidakLulus++
+					}
+				}
+
+				// Menghitung rata-rata nilai akhir
+				rataRata := totalNilai / float64(jumlahData)
+
+				// Menampilkan hasil statistik kelas
+				fmt.Println("-----------------------------------")
+				fmt.Println("Total Mahasiswa :", jumlahData)
+				fmt.Printf("Rata-rata Nilai : %.2f\n", rataRata)
+				fmt.Printf("Nilai Tertinggi : %.2f\n", nilaiTertinggi)
+				fmt.Printf("Nilai Terendah  : %.2f\n", nilaiTerendah)
+				fmt.Println("-----------------------------------")
+				fmt.Println("Jumlah Lulus       :", jumlahLulus)
+				fmt.Println("Jumlah Tidak Lulus :", jumlahTidakLulus)
+				fmt.Println("Jumlah Berisiko    :", jumlahBerisiko)
+				fmt.Println("-----------------------------------")
+			}
 
 		} else if pilihan == 5 {
 			fmt.Println("\nMenu 5: Daftar Mahasiswa Tidak Lulus/Berisiko")
