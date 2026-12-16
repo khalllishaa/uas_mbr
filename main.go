@@ -26,7 +26,7 @@ func main() {
 		fmt.Println("2. Tampilkan Semua Data Mahasiswa")
 		fmt.Println("3. Cari Mahasiswa Berdasarkan NIM")
 		fmt.Println("4. Statistik Kelas")
-		fmt.Println("5. Daftar Mahasiswa Tidak Lulus/Berisiko")
+		fmt.Println("5. Evaluasi Akademik")
 		fmt.Println("0. Keluar")
 		fmt.Println("\n")
 		fmt.Print("Masukkan pilihan: ")
@@ -282,14 +282,30 @@ func main() {
 			}
 
 		} else if pilihan == 5 {
-			fmt.Println("\nMenu 5: Daftar Mahasiswa Tidak Lulus/Berisiko")
-			fmt.Println("Fitur ini menunggu integrasi kode anggota kelompok.")
+			fmt.Println("\nMenu 5: Evaluasi Akademik")
 
-		} else if pilihan == 0 {
-			fmt.Println("\nTerima kasih telah menggunakan program!")
+			ditemukan := false
 
-		} else {
-			fmt.Println("\nPilihan tidak valid! Silakan coba lagi.")
+			for i := 0; i < jumlahData; i++ {
+				if daftarStatus[i] == "TIDAK LULUS" ||
+				daftarStatus[i] == "TIDAK LULUS (Kehadiran Kurang)" ||
+				daftarStatus[i] == "BERISIKO (Nilai Kurang)" {
+
+				fmt.Println("-----------------------------------")
+				fmt.Println("NIM 			:", daftarNim[i])
+				fmt.Println("Nama 			:", daftarNama[i])
+				fmt.Println("Nilai Akhir 	:", daftarAkhir[i])
+				fmt.Println("Nilai Huruf 	:", daftarHuruf[i])
+				fmt.Println("Status  		:", daftarStatus[i])
+
+				ditemukan = true 
+				}
+			}
+
+			if ! ditemukan {
+				fmt.Println("Tidak ada mahasiswa yang perlu dievaluasi.")
+			}
 		}
-	}
+		
+}
 }
