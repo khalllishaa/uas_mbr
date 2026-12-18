@@ -3,7 +3,6 @@ package main
 import "fmt"
 
 func main() {
-
 	var daftarNim [20]string
 	var daftarNama [20]string
 	var daftarTugas [20]float64
@@ -46,7 +45,8 @@ func main() {
 		} else if masukanMenu == "5" {
 			pilihan = 5
 		} else {
-			pilihan = 99
+			fmt.Println("Pilihan menu tidak valid!")
+			continue
 		}
 
 		// TAMBAH DATA MAHASISWA
@@ -140,7 +140,7 @@ func main() {
 
 			if nilaiAkhir >= 60 && hadir >= 75 {
 				status = "LULUS"
-			} else if nilaiAkhir >= 60 && hadir < 75 {
+			} else if nilaiAkhir >= 60 {
 				status = "TIDAK LULUS (Kehadiran Kurang)"
 			} else if nilaiAkhir >= 50 {
 				status = "BERISIKO (Nilai Kurang)"
@@ -170,18 +170,20 @@ func main() {
 
 			if jumlahData == 0 {
 				fmt.Println("Belum ada data mahasiswa.")
-			} else {
-				for i := 0; i < jumlahData; i++ {
-					fmt.Println("\n--------------------------------")
-					fmt.Println("Data Mahasiswa ke-", i+1)
-					fmt.Println("NIM         :", daftarNim[i])
-					fmt.Println("Nama        :", daftarNama[i])
-					fmt.Printf("Nilai Akhir : %.2f\n", daftarAkhir[i])
-					fmt.Println("Nilai Huruf :", daftarHuruf[i])
-					fmt.Println("Status      :", daftarStatus[i])
-				}
-				fmt.Println("\nTotal mahasiswa:", jumlahData)
+				continue
 			}
+
+			for i := 0; i < jumlahData; i++ {
+				fmt.Println("\n--------------------------------")
+				fmt.Println("Data Mahasiswa ke-", i+1)
+				fmt.Println("NIM         :", daftarNim[i])
+				fmt.Println("Nama        :", daftarNama[i])
+				fmt.Printf("Nilai Akhir : %.2f\n", daftarAkhir[i])
+				fmt.Println("Nilai Huruf :", daftarHuruf[i])
+				fmt.Println("Status      :", daftarStatus[i])
+			}
+
+			fmt.Println("\nTotal mahasiswa:", jumlahData)
 
 		} else if pilihan == 3 {
 			fmt.Println("\n--- CARI DATA MAHASISWA ---")
@@ -218,94 +220,81 @@ func main() {
 			}
 
 		} else if pilihan == 4 {
-
 			fmt.Println("\n--- STATISTIK KELAS ---")
 
-			// Memeriksa apakah data mahasiswa tersedia
 			if jumlahData == 0 {
 				fmt.Println("Belum ada data mahasiswa.")
-
-			} else {
-
-				// Inisialisasi variabel statistik
-				var totalNilai float64
-
-				nilaiTertinggi := daftarAkhir[0]
-				nilaiTerendah := daftarAkhir[0]
-
-				jumlahLulus := 0
-				jumlahTidakLulus := 0
-				jumlahBerisiko := 0
-
-				// Melakukan perulangan untuk seluruh data mahasiswa
-				for i := 0; i < jumlahData; i++ {
-
-					// Menghitung total nilai akhir
-					totalNilai += daftarAkhir[i]
-
-					// Mencari nilai tertinggi
-					if daftarAkhir[i] > nilaiTertinggi {
-						nilaiTertinggi = daftarAkhir[i]
-					}
-
-					// Mencari nilai terendah
-					if daftarAkhir[i] < nilaiTerendah {
-						nilaiTerendah = daftarAkhir[i]
-					}
-
-					// Menghitung jumlah mahasiswa berdasarkan status
-					if daftarStatus[i] == "LULUS" {
-						jumlahLulus++
-
-					} else if daftarStatus[i] == "BERISIKO (Nilai Kurang)" {
-						jumlahBerisiko++
-
-					} else {
-						jumlahTidakLulus++
-					}
-				}
-
-				// Menghitung rata-rata nilai akhir
-				rataRata := totalNilai / float64(jumlahData)
-
-				// Menampilkan hasil statistik kelas
-				fmt.Println("-----------------------------------")
-				fmt.Println("Total Mahasiswa :", jumlahData)
-				fmt.Printf("Rata-rata Nilai : %.2f\n", rataRata)
-				fmt.Printf("Nilai Tertinggi : %.2f\n", nilaiTertinggi)
-				fmt.Printf("Nilai Terendah  : %.2f\n", nilaiTerendah)
-				fmt.Println("-----------------------------------")
-				fmt.Println("Jumlah Lulus       :", jumlahLulus)
-				fmt.Println("Jumlah Tidak Lulus :", jumlahTidakLulus)
-				fmt.Println("Jumlah Berisiko    :", jumlahBerisiko)
-				fmt.Println("-----------------------------------")
+				continue
 			}
 
+			// Inisialisasi variabel statistik
+			var totalNilai float64
+
+			nilaiTertinggi := daftarAkhir[0]
+			nilaiTerendah := daftarAkhir[0]
+
+			jumlahLulus := 0
+			jumlahTidakLulus := 0
+			jumlahBerisiko := 0
+
+			// Perulangan untuk seluruh data mahasiswa
+			for i := 0; i < jumlahData; i++ {
+				totalNilai += daftarAkhir[i]
+
+				if daftarAkhir[i] > nilaiTertinggi {
+					nilaiTertinggi = daftarAkhir[i]
+				}
+
+				if daftarAkhir[i] < nilaiTerendah {
+					nilaiTerendah = daftarAkhir[i]
+				}
+
+				if daftarStatus[i] == "LULUS" {
+					jumlahLulus++
+				} else if daftarStatus[i] == "BERISIKO (Nilai Kurang)" {
+					jumlahBerisiko++
+				} else {
+					jumlahTidakLulus++
+				}
+			}
+
+			rataRata := totalNilai / float64(jumlahData)
+
+			fmt.Println("-----------------------------------")
+			fmt.Println("Total Mahasiswa :", jumlahData)
+			fmt.Printf("Rata-rata Nilai : %.2f\n", rataRata)
+			fmt.Printf("Nilai Tertinggi : %.2f\n", nilaiTertinggi)
+			fmt.Printf("Nilai Terendah  : %.2f\n", nilaiTerendah)
+			fmt.Println("-----------------------------------")
+			fmt.Println("Jumlah Lulus       :", jumlahLulus)
+			fmt.Println("Jumlah Tidak Lulus :", jumlahTidakLulus)
+			fmt.Println("Jumlah Berisiko    :", jumlahBerisiko)
+			fmt.Println("-----------------------------------")
+
 		} else if pilihan == 5 {
-			fmt.Println("\nMenu 5: Evaluasi Akademik")
+			fmt.Println("\n--- EVALUASI AKADEMIK ---")
 
 			ditemukan := false
 
 			for i := 0; i < jumlahData; i++ {
 				if daftarStatus[i] == "TIDAK LULUS" ||
-				daftarStatus[i] == "TIDAK LULUS (Kehadiran Kurang)" ||
-				daftarStatus[i] == "BERISIKO (Nilai Kurang)" {
+					daftarStatus[i] == "TIDAK LULUS (Kehadiran Kurang)" ||
+					daftarStatus[i] == "BERISIKO (Nilai Kurang)" {
 
-				fmt.Println("-----------------------------------")
-				fmt.Println("NIM 			:", daftarNim[i])
-				fmt.Println("Nama 			:", daftarNama[i])
-				fmt.Println("Nilai Akhir 	:", daftarAkhir[i])
-				fmt.Println("Nilai Huruf 	:", daftarHuruf[i])
-				fmt.Println("Status  		:", daftarStatus[i])
+					fmt.Println("-----------------------------------")
+					fmt.Println("NIM         :", daftarNim[i])
+					fmt.Println("Nama        :", daftarNama[i])
+					fmt.Println("Nilai Akhir :", daftarAkhir[i])
+					fmt.Println("Nilai Huruf :", daftarHuruf[i])
+					fmt.Println("Status      :", daftarStatus[i])
 
-				ditemukan = true 
+					ditemukan = true
 				}
 			}
 
-			if ! ditemukan {
+			if !ditemukan {
 				fmt.Println("Tidak ada mahasiswa yang perlu dievaluasi.")
 			}
 		}
-		
-}
+	}
 }
