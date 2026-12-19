@@ -18,16 +18,16 @@ func main() {
 	var masukanMenu string
 
 	for pilihan != 0 {
-		fmt.Println("\n")
+		fmt.Println()
 		fmt.Println(" SISTEM PENILAIAN AKADEMIK MAHASISWA")
-		fmt.Println("\n")
+		fmt.Println()
 		fmt.Println("1. Tambah Data Mahasiswa")
 		fmt.Println("2. Tampilkan Semua Data Mahasiswa")
 		fmt.Println("3. Cari Mahasiswa Berdasarkan NIM")
 		fmt.Println("4. Statistik Kelas")
 		fmt.Println("5. Evaluasi Akademik")
 		fmt.Println("0. Keluar")
-		fmt.Println("\n")
+		fmt.Println()
 		fmt.Print("Masukkan pilihan: ")
 
 		fmt.Scan(&masukanMenu)
@@ -62,7 +62,7 @@ func main() {
 			var nim string
 			var nama string
 
-			fmt.Print("Masukkan NIM: ")
+			fmt.Print("Masukkan NIM (tanpa spasi): ")
 			fmt.Scan(&nim)
 
 			duplikat := false
@@ -79,7 +79,7 @@ func main() {
 				continue
 			}
 
-			fmt.Print("Masukkan Nama: ")
+			fmt.Print("Masukkan Nama (tanpa spasi, pakai _): ")
 			fmt.Scan(&nama)
 
 			var tugas, uts, uas, hadir float64
@@ -161,9 +161,9 @@ func main() {
 			jumlahData++
 
 			fmt.Println("\nData mahasiswa berhasil ditambahkan!")
-			fmt.Printf("Nilai Akhir : %.2f\n", nilaiAkhir)
-			fmt.Println("Nilai Huruf : ", huruf)
-			fmt.Println("Status      : ", status)
+			fmt.Println("Nilai Akhir :", nilaiAkhir)
+			fmt.Println("Nilai Huruf :", huruf)
+			fmt.Println("Status      :", status)
 
 		} else if pilihan == 2 {
 			fmt.Println("\n--- DAFTAR SELURUH MAHASISWA ---")
@@ -178,7 +178,7 @@ func main() {
 				fmt.Println("Data Mahasiswa ke-", i+1)
 				fmt.Println("NIM         :", daftarNim[i])
 				fmt.Println("Nama        :", daftarNama[i])
-				fmt.Printf("Nilai Akhir : %.2f\n", daftarAkhir[i])
+				fmt.Println("Nilai Akhir :", daftarAkhir[i])
 				fmt.Println("Nilai Huruf :", daftarHuruf[i])
 				fmt.Println("Status      :", daftarStatus[i])
 			}
@@ -195,7 +195,7 @@ func main() {
 
 			indeksKetemu := -1
 
-			// Sequential search
+			// Menelusuri array satu per satu, berhenti saat NIM cocok
 			for i := 0; i < jumlahData; i++ {
 				if daftarNim[i] == cariNim {
 					indeksKetemu = i
@@ -208,11 +208,11 @@ func main() {
 				fmt.Println("--------------------------------")
 				fmt.Println("NIM         :", daftarNim[indeksKetemu])
 				fmt.Println("Nama        :", daftarNama[indeksKetemu])
-				fmt.Printf("Nilai Tugas : %.2f\n", daftarTugas[indeksKetemu])
-				fmt.Printf("Nilai UTS   : %.2f\n", daftarUts[indeksKetemu])
-				fmt.Printf("Nilai UAS   : %.2f\n", daftarUas[indeksKetemu])
-				fmt.Printf("Kehadiran   : %.2f%%\n", daftarHadir[indeksKetemu])
-				fmt.Printf("Nilai Akhir : %.2f\n", daftarAkhir[indeksKetemu])
+				fmt.Println("Nilai Tugas :", daftarTugas[indeksKetemu])
+				fmt.Println("Nilai UTS   :", daftarUts[indeksKetemu])
+				fmt.Println("Nilai UAS   :", daftarUas[indeksKetemu])
+				fmt.Println("Kehadiran   :", daftarHadir[indeksKetemu], "%")
+				fmt.Println("Nilai Akhir :", daftarAkhir[indeksKetemu])
 				fmt.Println("Nilai Huruf :", daftarHuruf[indeksKetemu])
 				fmt.Println("Status      :", daftarStatus[indeksKetemu])
 			} else {
@@ -262,9 +262,9 @@ func main() {
 
 			fmt.Println("-----------------------------------")
 			fmt.Println("Total Mahasiswa :", jumlahData)
-			fmt.Printf("Rata-rata Nilai : %.2f\n", rataRata)
-			fmt.Printf("Nilai Tertinggi : %.2f\n", nilaiTertinggi)
-			fmt.Printf("Nilai Terendah  : %.2f\n", nilaiTerendah)
+			fmt.Println("Rata-rata Nilai :", rataRata)
+			fmt.Println("Nilai Tertinggi :", nilaiTertinggi)
+			fmt.Println("Nilai Terendah  :", nilaiTerendah)
 			fmt.Println("-----------------------------------")
 			fmt.Println("Jumlah Lulus       :", jumlahLulus)
 			fmt.Println("Jumlah Tidak Lulus :", jumlahTidakLulus)
@@ -277,10 +277,7 @@ func main() {
 			ditemukan := false
 
 			for i := 0; i < jumlahData; i++ {
-				if daftarStatus[i] == "TIDAK LULUS" ||
-					daftarStatus[i] == "TIDAK LULUS (Kehadiran Kurang)" ||
-					daftarStatus[i] == "BERISIKO (Nilai Kurang)" {
-
+				if daftarStatus[i] != "LULUS" {
 					fmt.Println("-----------------------------------")
 					fmt.Println("NIM         :", daftarNim[i])
 					fmt.Println("Nama        :", daftarNama[i])
@@ -292,9 +289,12 @@ func main() {
 				}
 			}
 
-			if !ditemukan {
+			if ditemukan == false {
 				fmt.Println("Tidak ada mahasiswa yang perlu dievaluasi.")
 			}
+
+		} else if pilihan == 0 {
+			fmt.Println("\nTerima kasih telah menggunakan program!")
 		}
 	}
 }
